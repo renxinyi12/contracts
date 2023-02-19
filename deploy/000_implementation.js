@@ -7,10 +7,11 @@ const func = async function (hre) {
     }
   
     const {deployer} = await getNamedAccounts();
+    const FeeCollectorDeployment = await deployments.get('FeeCollector');
   
     await deploy('LendingPool', {
       from: deployer,
-      args: [],
+      args: [FeeCollectorDeployment.address],
       log: true,
       autoMine: true, // speed up deployment on local network (ganache, hardhat), no effect on live networks
       //deterministicDeployment: true,
@@ -18,4 +19,5 @@ const func = async function (hre) {
   };
   module.exports = func;
   func.tags = ['LendingPoolImplementation'];
+  func.dependencies = ['FeeCollector'];
   
